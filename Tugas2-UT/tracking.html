@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Tracking DO - SITTA</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <header style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+      <div>
+        <h1 style="margin:0 0 6px 0">Tracking Delivery Order</h1>
+        <small style="color:#6b7280">Cari DO atau tambahkan pengiriman baru</small>
+      </div>
+    </header>
+
+    <section class="card" style="margin-top:14px;">
+      <div class="controls" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <label>Nomor DO: <input v-model="searchDO" placeholder="Contoh: DO2025-0001"></label>
+        <button @click="findDO()" class="btn">Cari</button>
+        <button @click="clearSearch()" class="btn">Bersihkan</button>
+      </div>
+
+      <div v-if="found" style="margin-top:12px;">
+        <h3>Hasil: {{ foundKey }}</h3>
+        <p><strong>Nama:</strong> {{ foundData.nama }} ({{ foundData.nim }})</p>
+        <p><strong>Status:</strong> {{ foundData.status }}</p>
+        <p><strong>Ekspedisi:</strong> {{ foundData.ekspedisi }}</p>
+        <p><strong>Tanggal Kirim:</strong> {{ foundData.tanggalKirim }}</p>
+        <p><strong>Paket:</strong> {{ foundData.paket }} — <strong>Total:</strong> {{ foundData.total }}</p>
+
+        <h4>Perjalanan:</h4>
+        <ul>
+          <li v-for="p in foundData.perjalanan" :key="p.waktu">{{ p.waktu }} — {{ p.keterangan }}</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:14px;">
+      <h2 style="margin-top:0">Tambah DO</h2>
+      <form @submit.prevent="addDO" class="form-area">
+        <div style="margin-bottom:8px">Nomor DO (otomatis): <strong>{{ nextDOVal }}</strong></div>
+
+        <div class="row">
+          <div style="flex:1"><label>NIM: <input v-model="newDO.nim" required></label></div>
+          <div style="flex:2"><label>Nama: <input v-model="newDO.nama" required></label></div>
+        </div>
+
+        <div class="row" style="margin-top:8px;">
+          <div style="flex:1">
+            <label>Ekspedisi:
+              <select v-model="newDO.ekspedisi" required>
+                <option value="">--Pilih--</option>
+                <option v-for="p in pengirimanList" :key="p.kode" :value="p.nama">{{ p.nama }}</option>
+              </select>
+            </label>
+          </div>
+
+          <div style="flex:1">
+            <label>Paket:
+              <select v-model="newDO.paket">
+                <option value="">--Pilih Paket--</option>
+                <option v-for="p in paket" :key="p.kode" :value="p.kode">{{ p.kode }} - {{ p.nama }}</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div v-if="selectedPaket()" style="margin-top:8px;">
+          <p><strong>Isi paket:</strong></p>
+          <ul><li v-for="k in selectedPaket().isi" :key="k">{{ k }}</li></ul>
+          <p><strong>Harga paket:</strong> {{ selectedPaket().harga }}</p>
+        </div>
+
+        <div style="margin-top:8px;">
+          <label>Tanggal Kirim: <input type="date" v-model="newDO.tanggalKirim"></label>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Tambah DO</button>
+          <button type="button" class="btn" @click="resetForm()">Reset</button>
+        </div>
+
+        <div v-if="message" style="margin-top:10px"><span class="message">{{ message }}</span></div>
+      </form>
+    </section>
+  </div> 
+  
+  <script src="js/dataBahanAjar.js"></script>
+  <script src="js/tracking-app.js"></script>
+</body>
+</html>

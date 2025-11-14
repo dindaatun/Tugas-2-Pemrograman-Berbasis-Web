@@ -1,0 +1,102 @@
+:root{
+  --bg:#f6f8fb;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --primary:#2563eb;
+  --accent:#10b981;
+  --danger:#ef4444;
+  --text:#0f172a;
+  --radius:10px;
+  --gap:14px;
+  --container-max:1000px;
+  --shadow: 0 6px 18px rgba(16,24,40,0.06);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body.page-body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+}
+
+.container{
+  width:calc(100% - 32px);
+  max-width:var(--container-max);
+  margin:0 auto;
+  padding:16px;
+}
+
+.topbar{
+  background:linear-gradient(90deg,#eef2ff 0%, #ffffff 100%);
+  border-bottom:1px solid rgba(15,23,42,0.04);
+  padding:18px 0;
+}
+.brand{margin:0;font-size:20px}
+.subtitle{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+.main-grid{
+  display:grid;
+  grid-template-columns: 1fr 320px;
+  gap:var(--gap);
+  align-items:start;
+  margin-top:18px;
+}
+@media (max-width:900px){
+  .main-grid{grid-template-columns:1fr; padding-bottom:24px}
+}
+
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:18px;
+  border:1px solid rgba(15,23,42,0.03);
+}
+.card-large{min-height:200px}
+.card-side{position:sticky; top:18px;}
+
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{
+  display:inline-block;
+  padding:10px 14px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:600;
+  font-size:14px;
+  text-align:center;
+  border:1px solid transparent;
+}
+.btn-primary{background:var(--primary); color:#fff}
+.btn-outline{background:#fff;color:var(--primary);border:1px solid rgba(37,99,235,0.12)}
+
+.muted{color:var(--muted);font-size:13px}
+.footer{margin-top:20px;padding:12px 0;text-align:center;color:var(--muted);font-size:13px}
+
+/* stok & forms */
+.table-responsive{overflow:auto;border-radius:8px;margin-top:10px}
+.table-stok{width:100%;border-collapse:collapse;min-width:880px}
+.table-stok th, .table-stok td{padding:10px 12px;text-align:left;border-bottom:1px solid rgba(15,23,42,0.04);font-size:14px}
+.table-stok thead th{background:linear-gradient(180deg,#f8fafc,#fff);font-weight:700;position:sticky;top:0;z-index:1}
+
+.controls select, .controls input[type="text"], .controls input[type="date"], .controls input[type="number"], .form-area input, .form-area select, .form-area textarea {
+  padding:8px 10px;border-radius:8px;border:1px solid rgba(15,23,42,0.08);background:#fff;font-size:14px;width:100%;
+}
+.form-area label{display:block;margin-bottom:8px}
+.form-area .row{display:flex;gap:8px}
+@media (max-width:600px){ .form-area .row{flex-direction:column} }
+
+.form-actions{display:flex;gap:8px;margin-top:10px}
+
+.status-aman{ color:var(--accent); font-weight:700 }
+.status-warning{ color:#d97706; font-weight:700 }
+.status-kosong{ color:var(--danger); font-weight:800 }
+
+.message{ padding:10px;border-radius:8px;background:#f0fdf4;color:#03543f;border:1px solid rgba(16,185,129,0.12) }
+
+code{background:#f3f4f6;padding:3px 6px;border-radius:4px;font-size:13px}
+a{color:var(--primary)}
